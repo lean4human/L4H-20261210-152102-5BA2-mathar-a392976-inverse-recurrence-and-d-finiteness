@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-152102-5BA2-mathar-a392976-inverse-recurrence-and-d-finiteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in $\\mathbb Q[[x]]$. Let $U$ be the unique formal series with $U(0)=0$ and $f(U(x))=x$, where $f$ is defined below. The inverse also satisfies $U(f(x))=x$. The ordinary generating series $A$ and its coefficients $a(n)$ define OEIS A392976.\n\n$$\nf(x)=x\\bigl((1-x^2)^2-x\\bigr),\\qquad A(x)=\\frac{U(x)}{x}=\\sum_{n\\ge0}a(n)x^n,\\qquad a(n)=[x^{n+1}]U(x).\n$$\n\nMathar conjectured that $A$ is D-finite over $\\mathbb Q$ and that, for every integer $n\\ge5$, its coefficients satisfy\n\n$$\n\\sum_{k=0}^5 P_k(n)a(n-k)=0.\n$$\n\nThe six coefficient polynomials are\n\n$$\n\\begin{aligned}\nP_0(n) &= 283n(n-1)(n-2)(83022305213n-178385058984)(n+1),\\\\\nP_1(n) &= -6n(n-1)(n-2)\n  (12196786904129n^2-45110300936020n+52641391340361),\\\\\nP_2(n) &= -6(n-1)(n-2)\\bigl(\n  67790996421377n^3-248299346995054n^2\\\\\n  &\\qquad {}+202497447227007n+3061418504418\\bigr),\\\\\nP_3(n) &= -2(n-2)\\bigl(\n  192167357944360n^4-559010679688491n^3\\\\\n  &\\qquad {}-2120668219560541n^2+9123363136130610n-8342981628089220\\bigr),\\\\\nP_4(n) &= 5\\bigl(15640122296875n^5-565964885220500n^4+4989857715427325n^3\\\\\n  &\\qquad {}-18667678380008380n^2+32085126156301848n-20925325629575136\\bigr),\\\\\nP_5(n) &= 10(5n-17)(5n-18)(5n-21)(5n-19)(22509687685n-60308240636).\n\\end{aligned}\n$$",
+          "title": "Mathar’s recurrence and D-finiteness conjecture for OEIS A392976",
+          "value": "The conjecture identifies a specific polynomial-coefficient recurrence for the coefficients of a formal inverse quotient and asserts a homogeneous differential equation for their generating series."
+        },
+        "zh": {
+          "statement": "在形式幂级数环 $\\mathbb Q[[x]]$ 中，令 $U$ 为满足 $U(0)=0$ 与 $f(U(x))=x$ 的唯一形式级数，其中 $f$ 定义如下。这个逆级数也满足 $U(f(x))=x$。普通生成函数 $A$ 的系数 $a(n)$ 给出 OEIS 数列 A392976。\n\n$$\nf(x)=x\\bigl((1-x^2)^2-x\\bigr),\\qquad A(x)=\\frac{U(x)}{x}=\\sum_{n\\ge0}a(n)x^n,\\qquad a(n)=[x^{n+1}]U(x).\n$$\n\nMathar 猜想 $A$ 在 $\\mathbb Q$ 上具有 D 有限性，且对每个整数 $n\\ge5$，系数都满足以下递推式。\n\n$$\n\\sum_{k=0}^5 P_k(n)a(n-k)=0.\n$$\n\n六个系数多项式如下。\n\n$$\n\\begin{aligned}\nP_0(n) &= 283n(n-1)(n-2)(83022305213n-178385058984)(n+1),\\\\\nP_1(n) &= -6n(n-1)(n-2)\n  (12196786904129n^2-45110300936020n+52641391340361),\\\\\nP_2(n) &= -6(n-1)(n-2)\\bigl(\n  67790996421377n^3-248299346995054n^2\\\\\n  &\\qquad {}+202497447227007n+3061418504418\\bigr),\\\\\nP_3(n) &= -2(n-2)\\bigl(\n  192167357944360n^4-559010679688491n^3\\\\\n  &\\qquad {}-2120668219560541n^2+9123363136130610n-8342981628089220\\bigr),\\\\\nP_4(n) &= 5\\bigl(15640122296875n^5-565964885220500n^4+4989857715427325n^3\\\\\n  &\\qquad {}-18667678380008380n^2+32085126156301848n-20925325629575136\\bigr),\\\\\nP_5(n) &= 10(5n-17)(5n-18)(5n-21)(5n-19)(22509687685n-60308240636).\n\\end{aligned}\n$$",
+          "title": "Mathar 关于 OEIS A392976 的递推与 D 有限性猜想",
+          "value": "猜想确定形式逆级数除以自变量后所得系数的一条具体多项式系数递推，并断言其生成函数满足齐次线性微分方程。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A392976, revision 19, third FORMULA (%F) line, “Conjecture D-finite with recurrence”, signed R. J. Mathar, January 29, 2026. See NAME (%N) and OFFSET (%O) for the sequence definition and indexing.",
+        "path": "README.md",
+        "prior_credit": "Seiichi Manyama submitted the sequence on January 29, 2026. R. J. Mathar posed the joint conjecture on that date. Trureturing proved both D-finiteness and the literal recurrence in the fixed Lean theorem A392976InverseRecurrence.result.",
+        "revision": "44d4d122eeb152947ceaf27466c40ff573dabfc1",
+        "sha256": "196c63111e51b2e032acf6ade84ae986423944432064cd013bcb03daf5b99d27"
+      },
+      "state": "preparing",
+      "target_digest": "e6ec5e5abe247985101e687a265f5654b5b4f661bd41e266fa2dbf7bf85f68fd"
+    }
+  }
 }
