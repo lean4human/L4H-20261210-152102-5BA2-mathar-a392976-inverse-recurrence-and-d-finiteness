@@ -24,6 +24,30 @@
           "value": "猜想确定形式逆级数除以自变量后所得系数的一条具体多项式系数递推，并断言其生成函数满足齐次线性微分方程。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=5 the oldest lag is index zero. At d=0, the sum in the definition of D-finiteness uses only the zeroth formal derivative, which equals A.",
+        "correspondence": {
+          "conclusion": "The target asserts a homogeneous nonzero polynomial-coefficient differential relation and the literal six-term recurrence at every admissible index for the same inverse quotient.",
+          "correspondence": "The target records both inverse identities, uniqueness, X*A=U with the degree shift, the nonzero operator and every signed recurrence coefficient. Its natural number guard represents the same set of indices.",
+          "definitions": "Use the zero-constant compositional inverse of the specified quintic in rational formal power series. The ordinary generating series is U/X, with coefficient n equal to coefficient n+1 of U.",
+          "hypotheses": "The series at both substitution arguments have zero constant coefficient. The recurrence uses the complete-lag range 5 ≤ n because the source sequence starts at zero and its largest lag is five.",
+          "reviewer": "site-review-SgKF9VQaO5XgUcJ9SDB-h4yM4mZ33mKIhaeOP3K5Lr0",
+          "scope": "The frozen target corresponds to the joint assertion of the third FORMULA entry. The first two FORMULA entries provide related identities. Minimal order and related research directions are outside the conjecture.",
+          "source_statement": "OEIS A392976 revision 19 defines the sequence in NAME and OFFSET and records the D-finiteness and exact recurrence jointly as a conjecture in the third FORMULA entry."
+        },
+        "dependencies": "The target uses Mathlib rational polynomials, formal series, substitution, coefficients, finite sums and the formal derivative. The solution uses the fixed Trureturing declaration for the entire conjunction.",
+        "domains": "All formal power series and polynomial coefficients use the rationals. Coefficient indices, derivative orders and derivative bounds use natural numbers.",
+        "evidence": {
+          "audit_sha256": "dfe8c3ecfee09c9e2c59e7546150b20c08ab9814afce20eb31cf3db06a18d31f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b1e7aff89246a55584cfa56a0c3b010e6892c24bd2d34a9b0553de0f4a78c6f0"
+        },
+        "nonvacuity": "The polynomial has unit linear coefficient and zero constant term, so a formal inverse at zero exists. The recurrence range includes all n at least five and the differential relation excludes the zero operator.",
+        "preparer": "site-publication-44d4d122eeb152947ceaf27466c40ff573dabfc1",
+        "reviewer": "site-review-SgKF9VQaO5XgUcJ9SDB-h4yM4mZ33mKIhaeOP3K5Lr0",
+        "source_sha256": "196c63111e51b2e032acf6ade84ae986423944432064cd013bcb03daf5b99d27",
+        "target_digest": "e6ec5e5abe247985101e687a265f5654b5b4f661bd41e266fa2dbf7bf85f68fd"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "44d4d122eeb152947ceaf27466c40ff573dabfc1",
         "sha256": "196c63111e51b2e032acf6ade84ae986423944432064cd013bcb03daf5b99d27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6ec5e5abe247985101e687a265f5654b5b4f661bd41e266fa2dbf7bf85f68fd"
     }
   }
