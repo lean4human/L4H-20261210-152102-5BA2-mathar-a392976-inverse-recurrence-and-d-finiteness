@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb Q[[x]]$. Let $U$ be the unique formal series with $U(0)=0$ and $f(U(x))=x$, where $f$ is defined below. The inverse also satisfies $U(f(x))=x$. The ordinary generating series $A$ and its coefficients $a(n)$ define OEIS A392976.\n\n$$\nf(x)=x\\bigl((1-x^2)^2-x\\bigr),\\qquad A(x)=\\frac{U(x)}{x}=\\sum_{n\\ge0}a(n)x^n,\\qquad a(n)=[x^{n+1}]U(x).\n$$",
+      "id": "formal-inverse",
+      "lean_fragment": "  let f : Polynomial ℚ := Polynomial.X * ((1 - Polynomial.X^2)^2 - Polynomial.X)\n  ∃ U : PowerSeries ℚ,\n    let a := fun n : ℕ => coeff (n + 1) U\n    let A : PowerSeries ℚ := PowerSeries.mk a\n    constantCoeff U = 0 ∧\n    (f : PowerSeries ℚ).subst U = X ∧\n    U.subst (f : PowerSeries ℚ) = X ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in $\\mathbb Q[[x]]$. Let $U$ be the unique formal series with $U(0)=0$ and $f(U(x))=x$, where $f$ is defined below. The inverse also satisfies $U(f(x))=x$. The ordinary generating series $A$ and its coefficients $a(n)$ define OEIS A392976.",
+      "id": "inverse-uniqueness",
+      "lean_fragment": "    (∀ V : PowerSeries ℚ, constantCoeff V = 0 →\n      (f : PowerSeries ℚ).subst V = X → V = U) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf(x)=x\\bigl((1-x^2)^2-x\\bigr),\\qquad A(x)=\\frac{U(x)}{x}=\\sum_{n\\ge0}a(n)x^n,\\qquad a(n)=[x^{n+1}]U(x).\n$$",
+      "id": "quotient-and-index-shift",
+      "lean_fragment": "    let a := fun n : ℕ => coeff (n + 1) U\n    let A : PowerSeries ℚ := PowerSeries.mk a\n    constantCoeff U = 0 ∧\n    (f : PowerSeries ℚ).subst U = X ∧\n    U.subst (f : PowerSeries ℚ) = X ∧\n    (∀ V : PowerSeries ℚ, constantCoeff V = 0 →\n      (f : PowerSeries ℚ).subst V = X → V = U) ∧\n    X * A = U ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D-finiteness means that for some nonnegative integer $d$ there are polynomials $p_0,\\ldots,p_d\\in\\mathbb Q[x]$, at least one nonzero, with\n\n$$\n\\sum_{j=0}^d p_j(x)A^{(j)}(x)=0.\n$$\n\nHere $A^{(j)}$ is the $j$-fold formal derivative, with $A^{(0)}=A$.",
+      "id": "homogeneous-d-finiteness",
+      "lean_fragment": "    (∃ (d : ℕ) (p : Fin (d + 1) → Polynomial ℚ),\n      (∃ j, p j ≠ 0) ∧\n      ∑ j : Fin (d + 1), (p j : PowerSeries ℚ) *\n        (derivative (R := ℚ))^[j.val] A = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mathar conjectured that $A$ is D-finite over $\\mathbb Q$ and that, for every integer $n\\ge5$, its coefficients satisfy\n\n$$\n\\sum_{k=0}^5 P_k(n)a(n-k)=0.\n$$\n\nThe six coefficient polynomials are\n\n$$\n\\begin{aligned}\nP_0(n) &= 283n(n-1)(n-2)(83022305213n-178385058984)(n+1),\\\\\nP_1(n) &= -6n(n-1)(n-2)\n  (12196786904129n^2-45110300936020n+52641391340361),\\\\\nP_2(n) &= -6(n-1)(n-2)\\bigl(\n  67790996421377n^3-248299346995054n^2\\\\\n  &\\qquad {}+202497447227007n+3061418504418\\bigr),\\\\\nP_3(n) &= -2(n-2)\\bigl(\n  192167357944360n^4-559010679688491n^3\\\\\n  &\\qquad {}-2120668219560541n^2+9123363136130610n-8342981628089220\\bigr),\\\\\nP_4(n) &= 5\\bigl(15640122296875n^5-565964885220500n^4+4989857715427325n^3\\\\\n  &\\qquad {}-18667678380008380n^2+32085126156301848n-20925325629575136\\bigr),\\\\\nP_5(n) &= 10(5n-17)(5n-18)(5n-21)(5n-19)(22509687685n-60308240636).\n\\end{aligned}\n$$",
+      "id": "six-term-recurrence",
+      "lean_fragment": "    ∀ n : ℕ, 5 ≤ n →\n      283*(n : ℚ)*(n-1)*(n-2)*(83022305213*n-178385058984)*(n+1)*a n -\n      6*n*(n-1)*(n-2)*(12196786904129*n^2-45110300936020*n+52641391340361)*a (n-1) -\n      6*(n-1)*(n-2)*(67790996421377*n^3-248299346995054*n^2+202497447227007*n+3061418504418)*a (n-2) -\n      2*(n-2)*(192167357944360*n^4-559010679688491*n^3-2120668219560541*n^2+9123363136130610*n-8342981628089220)*a (n-3) +\n      5*(15640122296875*n^5-565964885220500*n^4+4989857715427325*n^3-18667678380008380*n^2+32085126156301848*n-20925325629575136)*a (n-4) +\n      10*(5*n-17)*(5*n-18)*(5*n-21)*(5*n-19)*(22509687685*n-60308240636)*a (n-5) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44d4d122eeb152947ceaf27466c40ff573dabfc1",
+  "reading": {
+    "en": {
+      "contribution": "The target binds a single formal inverse and its quotient to both conclusions. The fixed Trureturing theorem A392976InverseRecurrence.result proves their conjunction over the rationals.",
+      "credit": "Seiichi Manyama contributed OEIS A392976. R. J. Mathar signed the third FORMULA entry on January 29, 2026. The complete formal proof is credited to Trureturing at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "Mathar’s conjecture specifies a polynomial-coefficient recurrence for the sequence extracted from a formal inverse and asserts D-finiteness for its ordinary generating series.",
+      "statement": "Work in $\\mathbb Q[[x]]$. Let $U$ be the unique formal series with $U(0)=0$ and $f(U(x))=x$, where $f$ is defined below. The inverse also satisfies $U(f(x))=x$. The ordinary generating series $A$ and its coefficients $a(n)$ define OEIS A392976.\n\n$$\nf(x)=x\\bigl((1-x^2)^2-x\\bigr),\\qquad A(x)=\\frac{U(x)}{x}=\\sum_{n\\ge0}a(n)x^n,\\qquad a(n)=[x^{n+1}]U(x).\n$$\n\nMathar conjectured that $A$ is D-finite over $\\mathbb Q$ and that, for every integer $n\\ge5$, its coefficients satisfy\n\n$$\n\\sum_{k=0}^5 P_k(n)a(n-k)=0.\n$$\n\nThe six coefficient polynomials are\n\n$$\n\\begin{aligned}\nP_0(n) &= 283n(n-1)(n-2)(83022305213n-178385058984)(n+1),\\\\\nP_1(n) &= -6n(n-1)(n-2)\n  (12196786904129n^2-45110300936020n+52641391340361),\\\\\nP_2(n) &= -6(n-1)(n-2)\\bigl(\n  67790996421377n^3-248299346995054n^2\\\\\n  &\\qquad {}+202497447227007n+3061418504418\\bigr),\\\\\nP_3(n) &= -2(n-2)\\bigl(\n  192167357944360n^4-559010679688491n^3\\\\\n  &\\qquad {}-2120668219560541n^2+9123363136130610n-8342981628089220\\bigr),\\\\\nP_4(n) &= 5\\bigl(15640122296875n^5-565964885220500n^4+4989857715427325n^3\\\\\n  &\\qquad {}-18667678380008380n^2+32085126156301848n-20925325629575136\\bigr),\\\\\nP_5(n) &= 10(5n-17)(5n-18)(5n-21)(5n-19)(22509687685n-60308240636).\n\\end{aligned}\n$$",
+      "title": "Mathar’s recurrence and D-finiteness conjecture for OEIS A392976"
+    },
+    "zh": {
+      "contribution": "Lean 目标用同一个形式复合逆和商级数陈述两项结论。Trureturing 的固定声明 A392976InverseRecurrence.result 证明了有理数域上的合取命题。",
+      "credit": "Seiichi Manyama 收录数列 OEIS A392976。R. J. Mathar 于 2026 年 1 月 29 日署名提出第三条 FORMULA 中的猜想。完整形式化证明归功于固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 的 Trureturing。",
+      "motivation": "Mathar 的猜想为形式复合逆除以自变量后所得的数列指定一条多项式系数递推，并断言该数列的普通生成函数具有 D 有限性。",
+      "statement": "在形式幂级数环 $\\mathbb Q[[x]]$ 中，令 $U$ 为满足 $U(0)=0$ 与 $f(U(x))=x$ 的唯一形式级数，其中 $f$ 定义如下。这个逆级数也满足 $U(f(x))=x$。普通生成函数 $A$ 的系数 $a(n)$ 给出 OEIS 数列 A392976。\n\n$$\nf(x)=x\\bigl((1-x^2)^2-x\\bigr),\\qquad A(x)=\\frac{U(x)}{x}=\\sum_{n\\ge0}a(n)x^n,\\qquad a(n)=[x^{n+1}]U(x).\n$$\n\nMathar 猜想 $A$ 在 $\\mathbb Q$ 上具有 D 有限性，且对每个整数 $n\\ge5$，系数都满足以下递推式。\n\n$$\n\\sum_{k=0}^5 P_k(n)a(n-k)=0.\n$$\n\n六个系数多项式如下。\n\n$$\n\\begin{aligned}\nP_0(n) &= 283n(n-1)(n-2)(83022305213n-178385058984)(n+1),\\\\\nP_1(n) &= -6n(n-1)(n-2)\n  (12196786904129n^2-45110300936020n+52641391340361),\\\\\nP_2(n) &= -6(n-1)(n-2)\\bigl(\n  67790996421377n^3-248299346995054n^2\\\\\n  &\\qquad {}+202497447227007n+3061418504418\\bigr),\\\\\nP_3(n) &= -2(n-2)\\bigl(\n  192167357944360n^4-559010679688491n^3\\\\\n  &\\qquad {}-2120668219560541n^2+9123363136130610n-8342981628089220\\bigr),\\\\\nP_4(n) &= 5\\bigl(15640122296875n^5-565964885220500n^4+4989857715427325n^3\\\\\n  &\\qquad {}-18667678380008380n^2+32085126156301848n-20925325629575136\\bigr),\\\\\nP_5(n) &= 10(5n-17)(5n-18)(5n-21)(5n-19)(22509687685n-60308240636).\n\\end{aligned}\n$$",
+      "title": "Mathar 关于 OEIS A392976 的递推与 D 有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-152102-5BA2-mathar-a392976-inverse-recurrence-and-d-finiteness",
+  "review_scope": {
+    "boundary_cases": "At n=5 the oldest lag is index zero. At d=0, the sum in the definition of D-finiteness uses only the zeroth formal derivative, which equals A.",
+    "correspondence": {
+      "conclusion": "The target asserts a homogeneous nonzero polynomial-coefficient differential relation and the literal six-term recurrence at every admissible index for the same inverse quotient.",
+      "correspondence": "The target records both inverse identities, uniqueness, X*A=U with the degree shift, the nonzero operator and every signed recurrence coefficient. Its natural number guard represents the same set of indices.",
+      "definitions": "Use the zero-constant compositional inverse of the specified quintic in rational formal power series. The ordinary generating series is U/X, with coefficient n equal to coefficient n+1 of U.",
+      "hypotheses": "The series at both substitution arguments have zero constant coefficient. The recurrence uses the complete-lag range 5 ≤ n because the source sequence starts at zero and its largest lag is five.",
+      "reviewer": "site-review-SgKF9VQaO5XgUcJ9SDB-h4yM4mZ33mKIhaeOP3K5Lr0",
+      "scope": "The frozen target corresponds to the joint assertion of the third FORMULA entry. The first two FORMULA entries provide related identities. Minimal order and related research directions are outside the conjecture.",
+      "source_statement": "OEIS A392976 revision 19 defines the sequence in NAME and OFFSET and records the D-finiteness and exact recurrence jointly as a conjecture in the third FORMULA entry."
+    },
+    "dependencies": "The target uses Mathlib rational polynomials, formal series, substitution, coefficients, finite sums and the formal derivative. The solution uses the fixed Trureturing declaration for the entire conjunction.",
+    "domains": "All formal power series and polynomial coefficients use the rationals. Coefficient indices, derivative orders and derivative bounds use natural numbers.",
+    "nonvacuity": "The polynomial has unit linear coefficient and zero constant term, so a formal inverse at zero exists. The recurrence range includes all n at least five and the differential relation excludes the zero operator.",
+    "preparer": "site-publication-44d4d122eeb152947ceaf27466c40ff573dabfc1",
+    "reviewer": "site-review-SgKF9VQaO5XgUcJ9SDB-h4yM4mZ33mKIhaeOP3K5Lr0",
+    "source_sha256": "196c63111e51b2e032acf6ade84ae986423944432064cd013bcb03daf5b99d27",
+    "target_digest": "e6ec5e5abe247985101e687a265f5654b5b4f661bd41e266fa2dbf7bf85f68fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A392976, revision 19, third FORMULA (%F) line, “Conjecture D-finite with recurrence”, signed R. J. Mathar, January 29, 2026. See NAME (%N) and OFFSET (%O) for the sequence definition and indexing.",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama submitted the sequence on January 29, 2026. R. J. Mathar posed the joint conjecture on that date. Trureturing proved both D-finiteness and the literal recurrence in the fixed Lean theorem A392976InverseRecurrence.result.",
+    "revision": "44d4d122eeb152947ceaf27466c40ff573dabfc1",
+    "sha256": "196c63111e51b2e032acf6ade84ae986423944432064cd013bcb03daf5b99d27"
+  },
+  "source_digest": "196c63111e51b2e032acf6ade84ae986423944432064cd013bcb03daf5b99d27",
+  "sources": {
+    "README.md": {
+      "sha256": "196c63111e51b2e032acf6ade84ae986423944432064cd013bcb03daf5b99d27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  let f : Polynomial ℚ := Polynomial.X * ((1 - Polynomial.X^2)^2 - Polynomial.X)\n  ∃ U : PowerSeries ℚ,\n    let a := fun n : ℕ => coeff (n + 1) U\n    let A : PowerSeries ℚ := PowerSeries.mk a\n    constantCoeff U = 0 ∧\n    (f : PowerSeries ℚ).subst U = X ∧\n    U.subst (f : PowerSeries ℚ) = X ∧\n    (∀ V : PowerSeries ℚ, constantCoeff V = 0 →\n      (f : PowerSeries ℚ).subst V = X → V = U) ∧\n    X * A = U ∧\n    (∃ (d : ℕ) (p : Fin (d + 1) → Polynomial ℚ),\n      (∃ j, p j ≠ 0) ∧\n      ∑ j : Fin (d + 1), (p j : PowerSeries ℚ) *\n        (derivative (R := ℚ))^[j.val] A = 0) ∧\n    ∀ n : ℕ, 5 ≤ n →\n      283*(n : ℚ)*(n-1)*(n-2)*(83022305213*n-178385058984)*(n+1)*a n -\n      6*n*(n-1)*(n-2)*(12196786904129*n^2-45110300936020*n+52641391340361)*a (n-1) -\n      6*(n-1)*(n-2)*(67790996421377*n^3-248299346995054*n^2+202497447227007*n+3061418504418)*a (n-2) -\n      2*(n-2)*(192167357944360*n^4-559010679688491*n^3-2120668219560541*n^2+9123363136130610*n-8342981628089220)*a (n-3) +\n      5*(15640122296875*n^5-565964885220500*n^4+4989857715427325*n^3-18667678380008380*n^2+32085126156301848*n-20925325629575136)*a (n-4) +\n      10*(5*n-17)*(5*n-18)*(5*n-21)*(5*n-19)*(22509687685*n-60308240636)*a (n-5) = 0\n",
+    "state": "preparing",
+    "target_digest": "e6ec5e5abe247985101e687a265f5654b5b4f661bd41e266fa2dbf7bf85f68fd"
+  },
+  "target_id": "proposition"
+}
